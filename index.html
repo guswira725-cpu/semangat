@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semangat Untukmu! ✨</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        h2, h1 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #4a4a4a;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        /* Halaman 1: Input Kode */
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb3c1;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input[type="password"]:focus {
+            border-color: #ff4d6d;
+        }
+
+        button {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff758f;
+        }
+
+        .error-msg {
+            color: #d90429;
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        /* Pengaturan Halaman */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        /* Halaman 2: Bunga & Ucapan */
+        .flower-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* Menggunakan emoji atau dekorasi bunga CSS */
+        .flower {
+            font-size: 50px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        .flower:nth-child(2) { animation-delay: 0.3s; }
+        .flower:nth-child(3) { animation-delay: 0.6s; }
+
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Background Hujan Bunga Balon */
+        .falling-flower {
+            position: absolute;
+            top: -20px;
+            font-size: 24px;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="page1" class="page active">
+            <h2>Halo! Ada Pesan Untukmu ❤️</h2>
+            <p>Masukkan kode rahasia untuk membuka pesan ini:</p>
+            <input type="password" id="secretCode" placeholder="Masukkan kodenya di sini...">
+            <div class="error-msg" id="errorMsg">Yah, kodenya salah. Coba lagi ya! 😉</div>
+            <button onclick="checkCode()">Buka Pesan</button>
+        </div>
+
+        <div id="page2" class="page">
+            <div class="flower-container">
+                <span class="flower">🌸</span>
+                <span class="flower">🌷</span>
+                <span class="flower">🌹</span>
+            </div>
+            <h1>Untuk Gek! ✨</h1>
+            <p>wigus tau gek lagi ngerasa capek ngerjain tugasnya,tapi ingat ini kan buat masa depannya gek,nanti gek yang bakal dapet manfaat 
+                dari rasa capek yang sekarang,kalau ngerasa bosan nanti wiguss yang ngehibur .</p>
+            <button onclick="nextPage(3)">Lanjut ➡️</button>
+        </div>
+
+        <div id="page3" class="page">
+            <h2>Semangat ya Sayang 🥰 💫</h2>
+            <p>ingat makan,istirahat yang cukup,jangan sampai sakit.Kalok gek sakit nanti ndk bisa ketemuan kita🥺👉👈</p>
+            <p style="font-size: 24px;">🥰 Semangat sayang! 🥰</p>
+        </div>
+    </div>
+
+    <script>
+        // KODE RAHASIA: Kamu bisa mengganti kata 'semangat' dengan kode pilihanmu sendiri
+        const KODE_RAHASIA = "ma douce fille"; 
+
+        function checkCode() {
+            const inputCode = document.getElementById("secretCode").value;
+            const errorMsg = document.getElementById("errorMsg");
+
+            if (inputCode.toLowerCase() === KODE_RAHASIA.toLowerCase()) {
+                nextPage(2);
+                startFlowerRain(); // Mulai efek hujan bunga saat kode benar
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+
+        function nextPage(pageNumber) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Tampilkan halaman yang dituju
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+        }
+
+        // Fungsi bonus untuk membuat efek hujan bunga di latar belakang
+        function startFlowerRain() {
+            const flowers = ['🌸', '✨', '🌷', '🌹', '💖'];
+            setInterval(() => {
+                const flower = document.createElement('div');
+                flower.classList.add('falling-flower');
+                flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = Math.random() * 3 + 2 + 's'; // antara 2-5 detik
+                
+                document.body.appendChild(flower);
+
+                // Hapus elemen setelah jatuh agar tidak membuat berat browser
+                setTimeout(() => {
+                    flower.remove();
+                }, 5000);
+            }, 300);
+        }
+    </script>
+</body>
+</html>
